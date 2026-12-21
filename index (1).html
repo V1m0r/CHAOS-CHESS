@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1117"><meta name="description" content="Шахматы, которыми можно управлять словами."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>CHAOS CHESS</title>
+<style>
+:root{--bg:#0f1117;--p:#181b24;--b:#262a36;--t:#e6e8ee;--m:#8b90a0;--a:#7c5cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px system-ui,sans-serif}
+#root{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px;height:100vh}
+@media(max-width:800px){#root{grid-template-columns:1fr;height:auto}}
+.main{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.board{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(86vw,72vh,640px);aspect-ratio:var(--n)/var(--m);border-radius:8px;overflow:hidden}
+.c{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:calc(min(86vw,72vh,640px)/var(--n)*.72);line-height:1;user-select:none}
+.c.sel{outline:3px solid var(--a);outline-offset:-3px}.c.hint::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(124,92,255,.65);position:absolute}
+.c.hint.cap::after{width:86%;height:86%;background:none;border:3px solid rgba(255,90,90,.8)}
+.c.wall{background:#20232c!important;cursor:default}
+.pc{-webkit-text-stroke:1px rgba(0,0,0,.55);text-shadow:0 1px 2px rgba(0,0,0,.4)}.imm{filter:drop-shadow(0 0 4px gold)}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;height:100%}
+.box{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px}
+.chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.m{padding:8px 10px;border-radius:8px;white-space:pre-wrap;max-width:92%}.u{background:var(--a);align-self:flex-end}.ai{background:var(--b)}
+.log{max-height:130px;overflow:auto;color:var(--m);font-size:12px}
+button{background:var(--b);color:var(--t);border:1px solid #333847;border-radius:8px;padding:7px 12px;cursor:pointer}button:hover{border-color:var(--a)}
+button.pri{background:var(--a);border-color:var(--a)}
+input{flex:1;background:#0f1117;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:9px}
+.pre{border:1px dashed var(--a);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}.warn{color:#ff9a6b}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid #666}
+
+/* Мобильная версия */
+html,body{min-height:100%;overscroll-behavior-y:contain}
+button,input{font:inherit;min-height:40px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.c{touch-action:manipulation}
+@media(max-width:800px){
+  #root{display:flex;flex-direction:column;gap:12px;padding: max(10px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom));height:auto;min-height:100dvh}
+  .main{width:100%;gap:9px}
+  .main>.bar{width:100%;justify-content:space-between}
+  .main>.bar b{font-size:16px}
+  .board{width:min(94vw,560px);max-width:100%;max-height:none;flex:none}
+  .c{font-size:calc(min(94vw,560px)/var(--n)*.72)}
+  .side{width:100%;height:auto;min-height:0;gap:8px}
+  .chat{height:34dvh;min-height:190px;max-height:360px;flex:none}
+  .side>.bar{position:sticky;bottom:env(safe-area-inset-bottom);z-index:2;background:var(--bg);padding:4px 0}
+  .side>.bar input{min-width:0}
+  .log{max-height:110px}
+}
+@media(min-width:801px){
+  #root{min-height:100vh;height:100dvh}
+  .side{min-height:0}
+  .board{max-width:min(86vw,72vh,640px)}
+}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="engine.js"></script><script src="app.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script></body></html>
